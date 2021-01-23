@@ -23,3 +23,7 @@ proc detectSpdx*(content: string): string =
       let parts = rest.splitWhitespace()
       if parts.len > 0: return parts[0]
   return ""
+
+proc stampContent*(content, prefix, id: string): string =
+  let header = prefix & spdxTag & " " & id & "\n"
+  return header & content
