@@ -27,3 +27,14 @@ proc detectSpdx*(content: string): string =
 proc stampContent*(content, prefix, id: string): string =
   let header = prefix & spdxTag & " " & id & "\n"
   return header & content
+
+proc collectFiles*(dir: string, ignores: seq[string], outFiles: var seq[string]) =
+  for kind, path in walkDir(dir):
+    let name = extractFilename(path)
+    case kind
+    of pcDir:
+      if name notin ignores: collectFiles(path, ignores, outFiles)
+    of pcFile:
+      outFiles.add(path)
+    else:
+      discard
