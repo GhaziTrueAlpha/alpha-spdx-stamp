@@ -3,3 +3,6 @@
 ## v0.3.0 — 2021-01-31
 - review add recursive file collection that prunes ignored directories implementation notes in DEVLOG
 
+## v0.5.0 — 2023-09-26
+- expand add spdx_stamp CLI check mode with expected license validation implementation notes in DEVLOG
+

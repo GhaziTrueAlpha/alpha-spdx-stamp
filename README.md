@@ -4,12 +4,14 @@
 
 **Stack:** Nim
 
-**Status:** v0.3.0 development checkpoint (2021-01-31)
+**Status:** v0.5.0 development checkpoint (2023-09-26)
 
 ## Recent checkpoints
 - v0.1.0 (2020-01-13): add comment style mapping and SPDX header detection core
 - v0.2.0 (2021-01-23): add basic header stamping helper for missing SPDX lines
 - v0.3.0 (2021-01-31): review add recursive file collection that prunes ignored directories implementation notes in DEVLOG
+- v0.4.0 (2023-09-18): add recursive file collection that prunes ignored directories
+- v0.5.0 (2023-09-26): expand add spdx_stamp CLI check mode with expected license validation implementation notes in DEVLOG
 
 ## Next milestone
-- v0.4.0: add recursive file collection that prunes ignored directories
+- v0.6.0: add spdx_stamp CLI check mode with expected license validation
