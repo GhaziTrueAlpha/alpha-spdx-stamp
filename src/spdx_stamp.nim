@@ -1,0 +1,50 @@
+import std/[os, strutils]
+import spdxcore
+
+proc usage() =
+  echo "usage: spdx-stamp check <dir> [--id MIT] [--ignore vendor,.git]"
+  echo "       spdx-stamp stamp <dir> --id MIT [--dry-run] [--ignore vendor,.git]"
+
+proc main() =
+  let args = commandLineParams()
+  if args.len < 2:
+    usage()
+    quit(64)
+  let mode = args[0]
+  let root = args[1]
+  if mode != "check" and mode != "stamp":
+    stderr.writeLine("usage error: unknown mode: " & mode)
+    quit(64)
+  var id = ""
+  var i = 2
+  while i < args.len:
+    if args[i] == "--id" and i + 1 < args.len:
+      inc i
+      id = args[i].strip()
+    else:
+      stderr.writeLine("usage error: unknown option: " & args[i])
+      quit(64)
+    inc i
+  if not dirExists(root):
+    stderr.writeLine("error: directory not found: " & root)
+    quit(2)
+  var files: seq[string] = @[]
+  collectFiles(root, defaultIgnores, files)
+  var issues = 0
+  for file in files:
+    let prefix = commentPrefix(splitFile(file).ext)
+    if prefix.len == 0: continue
+    let found = detectSpdx(readFile(file))
+    if found.len == 0:
+      echo file & ": missing SPDX header"
+      inc issues
+    elif id.len > 0 and cmpIgnoreCase(found, id) != 0:
+      echo file & ": expected " & id & " but found " & found
+      inc issues
+  if issues > 0:
+    echo "failed: " & $issues & " file(s) need attention"
+    quit(1)
+  echo "ok: all supported files carry the expected SPDX header"
+
+when isMainModule:
+  main()
