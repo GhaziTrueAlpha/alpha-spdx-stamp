@@ -6,3 +6,6 @@
 ## v0.5.0 — 2023-09-26
 - expand add spdx_stamp CLI check mode with expected license validation implementation notes in DEVLOG
 
+## v0.7.0 — 2024-08-29
+- refine implement stamp mode with dry-run reporting implementation notes in DEVLOG
+
