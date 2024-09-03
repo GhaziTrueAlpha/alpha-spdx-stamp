@@ -9,3 +9,6 @@
 ## v0.7.0 — 2024-08-29
 - refine implement stamp mode with dry-run reporting implementation notes in DEVLOG
 
+## v0.8.0 — 2024-09-03
+- record implement stamp mode with dry-run reporting implementation notes in DEVLOG
+
