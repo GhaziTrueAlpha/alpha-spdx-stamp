@@ -1,9 +1,15 @@
-import std/[os, strutils]
+import std/[os, strutils, algorithm]
 import spdxcore
 
 proc usage() =
   echo "usage: spdx-stamp check <dir> [--id MIT] [--ignore vendor,.git]"
   echo "       spdx-stamp stamp <dir> --id MIT [--dry-run] [--ignore vendor,.git]"
+
+proc parseIgnoreList(value: string, ignores: var seq[string]) =
+  for part in value.split(','):
+    let clean = part.strip()
+    if clean.len > 0 and clean notin ignores:
+      ignores.add(clean)
 
 proc main() =
   let args = commandLineParams()
@@ -17,6 +23,7 @@ proc main() =
     quit(64)
   var id = ""
   var dryRun = false
+  var ignores = defaultIgnores
   var i = 2
   while i < args.len:
     case args[i]
@@ -28,6 +35,12 @@ proc main() =
       id = args[i].strip()
     of "--dry-run":
       dryRun = true
+    of "--ignore":
+      inc i
+      if i >= args.len:
+        stderr.writeLine("usage error: --ignore requires a value")
+        quit(64)
+      parseIgnoreList(args[i], ignores)
     else:
       stderr.writeLine("usage error: unknown option: " & args[i])
       quit(64)
@@ -39,7 +52,8 @@ proc main() =
     stderr.writeLine("error: directory not found: " & root)
     quit(2)
   var files: seq[string] = @[]
-  collectFiles(root, defaultIgnores, files)
+  collectFiles(root, ignores, files)
+  files.sort()
   var issues = 0
   var changed = 0
   for file in files:
