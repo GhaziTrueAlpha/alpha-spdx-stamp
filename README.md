@@ -4,15 +4,15 @@
 
 **Stack:** Nim
 
-**Status:** v0.8.0 development checkpoint (2024-09-03)
+**Status:** v0.11.0 development checkpoint (2025-02-28)
 
 ## Recent checkpoints
-- v0.3.0 (2021-01-31): review add recursive file collection that prunes ignored directories implementation notes in DEVLOG
-- v0.4.0 (2023-09-18): add recursive file collection that prunes ignored directories
-- v0.5.0 (2023-09-26): expand add spdx_stamp CLI check mode with expected license validation implementation notes in DEVLOG
 - v0.6.0 (2024-08-27): add spdx_stamp CLI check mode with expected license validation
 - v0.7.0 (2024-08-29): refine implement stamp mode with dry-run reporting implementation notes in DEVLOG
 - v0.8.0 (2024-09-03): record implement stamp mode with dry-run reporting implementation notes in DEVLOG
+- v0.9.0 (2025-01-05): implement stamp mode with dry-run reporting
+- v0.10.0 (2025-02-19): add --ignore parsing and deterministic sorted file traversal
+- v0.11.0 (2025-02-28): tighten preserve shebang lines and line endings and strip closing comment tokens implementation notes in...
 
 ## Next milestone
-- v0.9.0: implement stamp mode with dry-run reporting
+- v0.12.0: preserve shebang lines and line endings and strip closing comment tokens

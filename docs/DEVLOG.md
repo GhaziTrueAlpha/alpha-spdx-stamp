@@ -12,3 +12,6 @@
 ## v0.8.0 — 2024-09-03
 - record implement stamp mode with dry-run reporting implementation notes in DEVLOG
 
+## v0.11.0 — 2025-02-28
+- tighten preserve shebang lines and line endings and strip closing comment tokens implementation notes in...
+
