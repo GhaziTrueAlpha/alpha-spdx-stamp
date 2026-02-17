@@ -19,13 +19,24 @@ proc detectSpdx*(content: string): string =
     let line = rawLine.strip()
     let idx = line.find(spdxTag)
     if idx >= 0:
-      let rest = line[idx + spdxTag.len .. ^1].strip()
+      var rest = line[idx + spdxTag.len .. ^1].strip()
+      if rest.len >= 2 and rest.endsWith("*/"):
+        rest = rest[0 ..< rest.len - 2].strip()
+      if rest.len >= 3 and rest.endsWith("-->"):
+        rest = rest[0 ..< rest.len - 3].strip()
       let parts = rest.splitWhitespace()
       if parts.len > 0: return parts[0]
   return ""
 
 proc stampContent*(content, prefix, id: string): string =
-  let header = prefix & spdxTag & " " & id & "\n"
+  let nl = if "\r\n" in content: "\r\n" else: "\n"
+  let header = prefix & spdxTag & " " & id & nl
+  if content.startsWith("#!"):
+    let idx = content.find('\n')
+    if idx < 0:
+      return content & nl & header
+    let rest = if idx + 1 < content.len: content[idx + 1 .. ^1] else: ""
+    return content[0 .. idx] & header & rest
   return header & content
 
 proc collectFiles*(dir: string, ignores: seq[string], outFiles: var seq[string]) =
