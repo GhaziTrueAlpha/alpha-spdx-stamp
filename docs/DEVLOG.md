@@ -15,3 +15,6 @@
 ## v0.11.0 — 2025-02-28
 - tighten preserve shebang lines and line endings and strip closing comment tokens implementation notes in...
 
+## v0.13.0 — 2026-02-21
+- refine polish CLI error handling, ignore validation, and stamped summaries implementation notes in DEVLOG
+
