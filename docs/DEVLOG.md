@@ -18,3 +18,6 @@
 ## v0.13.0 — 2026-02-21
 - refine polish CLI error handling, ignore validation, and stamped summaries implementation notes in DEVLOG
 
+## v0.14.0 — 2026-03-03
+- clarify spdx_stamp.nim design notes ahead of v0.15.0
+
