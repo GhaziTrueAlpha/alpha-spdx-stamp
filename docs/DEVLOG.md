@@ -21,3 +21,6 @@
 ## v0.14.0 — 2026-03-03
 - clarify spdx_stamp.nim design notes ahead of v0.15.0
 
+## v0.16.0 — 2026-05-26
+- capture add unit tests for SPDX detection and comment style mapping implementation notes in DEVLOG
+
