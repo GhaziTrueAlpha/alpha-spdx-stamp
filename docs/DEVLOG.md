@@ -24,3 +24,6 @@
 ## v0.16.0 — 2026-05-26
 - capture add unit tests for SPDX detection and comment style mapping implementation notes in DEVLOG
 
+## v0.17.0 — 2026-06-10
+- document add unit tests for SPDX detection and comment style mapping implementation notes in DEVLOG
+
