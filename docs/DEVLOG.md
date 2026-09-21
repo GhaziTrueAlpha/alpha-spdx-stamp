@@ -27,3 +27,6 @@
 ## v0.17.0 — 2026-06-10
 - document add unit tests for SPDX detection and comment style mapping implementation notes in DEVLOG
 
+## v0.19.0 — 2026-09-21
+- polish test shebang stamping CRLF preservation and ignored directory pruning implementation notes in DEVLOG
+
