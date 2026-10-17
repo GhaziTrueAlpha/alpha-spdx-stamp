@@ -21,3 +21,23 @@ suite "spdxcore":
     check commentPrefix(".ZIG") == "// "
     check commentPrefix(".erl") == "% "
     check commentPrefix(".bin") == ""
+
+  test "stampContent inserts after shebang and preserves CRLF":
+    let content = "#!/bin/sh\r\necho hi\r\n"
+    check stampContent(content, "# ", "MIT") == "#!/bin/sh\r\n# SPDX-License-Identifier: MIT\r\necho hi\r\n"
+
+  test "stampContent prepends when no shebang exists":
+    check stampContent("echo hi\n", "# ", "Apache-2.0") == "# SPDX-License-Identifier: Apache-2.0\necho hi\n"
+
+  test "collectFiles prunes ignored directories":
+    let root = getTempDir() / ("spdx-test-" & $getCurrentProcessId())
+    createDir(root / "src")
+    createDir(root / "vendor")
+    writeFile(root / "src" / "a.py", "print(1)\n")
+    writeFile(root / "vendor" / "skip.py", "print(2)\n")
+    var files: seq[string] = @[]
+    collectFiles(root, @["vendor"], files)
+    files.sort()
+    check files.len == 1
+    check files[0].endsWith("a.py")
+    removeDir(root)
