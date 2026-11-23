@@ -1,6 +1,7 @@
 import std/[os, strutils]
 
 const spdxTag* = "SPDX-License-Identifier:"
+const utf8Bom* = "\xEF\xBB\xBF"
 const defaultIgnores* = @[".git", "vendor", "node_modules", "dist", "build", "__pycache__"]
 
 proc commentPrefix*(ext: string): string =
@@ -28,7 +29,7 @@ proc detectSpdx*(content: string): string =
       if parts.len > 0: return parts[0]
   return ""
 
-proc stampContent*(content, prefix, id: string): string =
+proc stampInner(content, prefix, id: string): string =
   let nl = if "\r\n" in content: "\r\n" else: "\n"
   let header = prefix & spdxTag & " " & id & nl
   if content.startsWith("#!"):
@@ -38,6 +39,13 @@ proc stampContent*(content, prefix, id: string): string =
     let rest = if idx + 1 < content.len: content[idx + 1 .. ^1] else: ""
     return content[0 .. idx] & header & rest
   return header & content
+
+proc stampContent*(content, prefix, id: string): string =
+  if content.startsWith(utf8Bom) and content.len > utf8Bom.len:
+    return utf8Bom & stampInner(content[utf8Bom.len .. ^1], prefix, id)
+  if content == utf8Bom:
+    return content & prefix & spdxTag & " " & id & "\n"
+  return stampInner(content, prefix, id)
 
 proc collectFiles*(dir: string, ignores: seq[string], outFiles: var seq[string]) =
   for kind, path in walkDir(dir):
