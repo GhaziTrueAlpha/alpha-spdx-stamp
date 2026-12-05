@@ -29,6 +29,13 @@ suite "spdxcore":
   test "stampContent prepends when no shebang exists":
     check stampContent("echo hi\n", "# ", "Apache-2.0") == "# SPDX-License-Identifier: Apache-2.0\necho hi\n"
 
+  test "stampContent preserves BOM and handles empty and shebang-only files":
+    let bom = utf8Bom
+    check stampContent(bom & "print(1)\n", "# ", "MIT") == bom & "# SPDX-License-Identifier: MIT\nprint(1)\n"
+    check stampContent("", "# ", "MIT") == "# SPDX-License-Identifier: MIT\n"
+    check stampContent("#!/bin/sh", "# ", "MIT") == "#!/bin/sh\n# SPDX-License-Identifier: MIT\n"
+    check stampContent(bom, "# ", "MIT") == bom & "# SPDX-License-Identifier: MIT\n"
+
   test "collectFiles prunes ignored directories":
     let root = getTempDir() / ("spdx-test-" & $getCurrentProcessId())
     createDir(root / "src")
